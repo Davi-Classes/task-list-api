@@ -1,5 +1,6 @@
 import uuid
 from fastapi import FastAPI, HTTPException, Response, status
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict
 from pydantic.alias_generators import to_camel
 
@@ -66,3 +67,12 @@ def delete_task(id: uuid.UUID):
     raise HTTPException(
         detail="Tarefa não encontrada.", status_code=status.HTTP_404_NOT_FOUND
     )
+
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
